@@ -1,0 +1,42 @@
+/**
+ * @fileoverview Firestore Security Rules - Allow All Permissions
+ * Modified to allow all operations for development/prototyping
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow all read/write operations on all documents
+    match /{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Specific rules for each collection (all permissive)
+    match /drivers/{driverUid} {
+      allow read, write: if true;
+    }
+
+    match /bus_locations/{busId} {
+      allow read, write: if true;
+    }
+
+    match /comments/{commentId} {
+      allow read, write: if true;
+    }
+
+    match /updates/{updateId} {
+      allow read, write: if true;
+    }
+    
+    match /complaints/{complaintId} {
+      allow read, write: if true;
+    }
+    
+    match /custom_routes/{routeId} {
+      allow read, write: if true;
+    }
+    
+    match /route_updates/{updateId} {
+      allow read, write: if true;
+    }
+  }
+}
