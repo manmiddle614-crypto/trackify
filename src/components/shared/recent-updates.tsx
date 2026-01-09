@@ -13,7 +13,7 @@ export function RecentUpdates() {
     const updatesQuery = query(
       collection(firestore, 'updates'),
       orderBy('createdAt', 'desc'),
-      limit(1)
+      limit(5)
     );
 
     const unsubscribe = onSnapshot(updatesQuery, (snapshot) => {
